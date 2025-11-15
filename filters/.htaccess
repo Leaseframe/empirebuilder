@@ -1,0 +1,5 @@
+#interdiction d'accès au fichier ou dossier
+RewriteEngine On
+<files index.php>
+DENY FROM ALL
+</files>

@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteRule ^.*$ https://www.%1%{REQUEST_URI} [L,NE,R=301]
+php_value upload_max_filesize 200M
+php_value post_max_size 200M
+php_value max_execution_time 2000
+php_value max_input_time 2000
